@@ -4,8 +4,9 @@
 # Recria sig-esquerda.png, sig-direita.png e sig-icones.png.
 # Edite as cores ou o logo abaixo e rode (com duplo clique ou):
 #     python gerar-imagens.py
-# Requer Python com Pillow (pip install pillow). Windows (usa a
-# fonte de ícones Segoe MDL2 do sistema).
+# Requer Python com Pillow (pip install pillow). Os ícones usam a
+# fonte Segoe MDL2 do Windows; em outros sistemas o sig-icones.png
+# atual é mantido.
 # ============================================================
 import math, os
 from PIL import Image, ImageDraw, ImageFont
@@ -71,7 +72,12 @@ fin(im, W, H).save(f"{OUT}/sig-direita.png", optimize=True)
 # ---------- ÍCONES ----------
 ICW, ROW = 22, 24
 glyphs = ["\uE717", "\uE774", "\uE722"]
-font = ImageFont.truetype("C:/Windows/Fonts/segmdl2.ttf", 10 * SS)
+FONTE_ICONES = "C:/Windows/Fonts/segmdl2.ttf"   # Segoe MDL2 (vem com o Windows)
+if not os.path.exists(FONTE_ICONES):
+    print("Fonte de ícones não encontrada (" + FONTE_ICONES + ").")
+    print("Mantendo o sig-icones.png atual. As demais imagens foram geradas.")
+    raise SystemExit(0)
+font = ImageFont.truetype(FONTE_ICONES, 10 * SS)
 im = Image.new("RGB", (ICW * SS, ROW * 3 * SS), WHITE)
 d = ImageDraw.Draw(im)
 c = ICW * SS // 2

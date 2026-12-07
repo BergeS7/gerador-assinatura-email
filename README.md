@@ -30,7 +30,7 @@ Assinatura de e-mail em HTML com tema de motos (vermelho, branco, cinza e preto)
 ## Requisitos
 
 - Python 3 com [Pillow](https://pypi.org/project/pillow/)
-- Windows (o gerador usa a fonte de ícones Segoe MDL2, que vem com o sistema)
+- Windows para recriar os ícones (fonte Segoe MDL2). Em Linux ou macOS o gerador cria as outras imagens e mantém o `sig-icones.png` atual.
 
 ## Licença
 
